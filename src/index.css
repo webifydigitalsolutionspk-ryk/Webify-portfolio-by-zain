@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --surface-canvas: #eff2f6;
+    --surface-card: #f4f6fa;
+    --accent-teal: #008b7b;
+    --accent-teal-hover: #007466;
+    --ink-navy: #101b2d;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--ink-navy);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.25rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .neu-card {
+    background: linear-gradient(145deg, #f8fafc, #edf1f6);
+    box-shadow: 10px 10px 24px #d7dde6, -10px -10px 24px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .neu-card-sm {
+    background: linear-gradient(145deg, #f7f9fc, #edf1f6);
+    box-shadow: 6px 6px 14px #d7dde6, -6px -6px 14px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .neu-btn {
+    background: linear-gradient(145deg, #f8fafc, #e9eef4);
+    box-shadow: 5px 5px 12px #d4dbe4, -5px -5px 12px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .neu-btn:hover {
+    box-shadow: 7px 7px 16px #cfd7e1, -7px -7px 16px #ffffff;
+  }
+
+  .neu-btn:active {
+    box-shadow: inset 3px 3px 7px #d4dbe4, inset -3px -3px 7px #ffffff;
+  }
+
+  .neu-inset {
+    background: #ebeff5;
+    box-shadow: inset 4px 4px 9px #d6dde6, inset -4px -4px 9px #ffffff;
+  }
+
+  .neu-ring {
+    background: #eff2f6;
+    box-shadow: 12px 12px 26px #d6dde6, -12px -12px 26px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
