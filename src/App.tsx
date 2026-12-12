@@ -8,12 +8,14 @@ import {SkillsSection} from './components/SkillsSection';
 import {ProcessSection} from './components/ProcessSection';
 import {WhyChooseSection} from './components/WhyChooseSection';
 import {PricingSection} from './components/PricingSection';
-import {InquirySection} from './components/InquirySection';
+import {InquirySection, type SelectedPlanPrefill} from './components/InquirySection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
+import type {PricingPackage} from './data/portfolioData';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<string>('Business Website Development');
+  const [selectedPlan, setSelectedPlan] = useState<SelectedPlanPrefill | null>(null);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -27,6 +29,23 @@ export default function App() {
     scrollToSection('inquiry');
   };
 
+  const handleSelectPackageAndInquire = (pkg: PricingPackage) => {
+    const serviceLabel = `${pkg.name} Package (${pkg.pricePkr})`;
+    setSelectedService(serviceLabel);
+    setSelectedPlan({
+      serviceLabel,
+      packageName: pkg.name,
+      pricePkr: pkg.pricePkr,
+      delivery: pkg.delivery,
+      maintenance: pkg.maintenance,
+      nonce: Date.now(),
+    });
+    scrollToSection('inquiry');
+    window.setTimeout(() => {
+      document.getElementById('inquiry-full-name')?.focus({preventScroll: true});
+    }, 550);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#EFF2F6] text-[#101B2D]">
@@ -37,7 +56,7 @@ export default function App() {
             onDiscussProject={() => scrollToSection('inquiry')}
             onExploreServices={() => scrollToSection('services')}
           />
-          <PricingSection />
+          <PricingSection onSelectPackage={handleSelectPackageAndInquire} />
           <ServicesSection
             onRequestService={handleSelectServiceAndInquire}
             onDiscussProject={() => scrollToSection('inquiry')}
@@ -46,7 +65,7 @@ export default function App() {
           <SkillsSection />
           <ProcessSection />
           <WhyChooseSection />
-          <InquirySection selectedService={selectedService} />
+          <InquirySection selectedService={selectedService} selectedPlan={selectedPlan} />
           <ContactSection />
         </main>
 

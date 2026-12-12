@@ -11,8 +11,18 @@ import {
 import {SERVICES_LIST} from '../data/portfolioData';
 import {buildWhatsAppUrl} from '../config/siteConfig';
 
+export interface SelectedPlanPrefill {
+  serviceLabel: string;
+  packageName: string;
+  pricePkr: string;
+  delivery: string;
+  maintenance: string;
+  nonce: number;
+}
+
 interface InquirySectionProps {
   selectedService: string;
+  selectedPlan?: SelectedPlanPrefill | null;
 }
 
 interface FormValues {
@@ -31,6 +41,9 @@ interface SubmittedResult {
 }
 
 const SERVICE_OPTIONS = [
+  'Basic Package (Rs. 12,000)',
+  'Standard Package (Rs. 30,000)',
+  'Premium Package (Rs. 55,000)',
   ...SERVICES_LIST.map((s) => s.title),
   'General Web Consultation',
 ];
@@ -38,7 +51,7 @@ const SERVICE_OPTIONS = [
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^[+\d][\d\s()-]{6,22}$/;
 
-export function InquirySection({selectedService}: InquirySectionProps) {
+export function InquirySection({selectedService, selectedPlan}: InquirySectionProps) {
   const [values, setValues] = useState<FormValues>({
     fullName: '',
     businessName: '',
@@ -52,6 +65,7 @@ export function InquirySection({selectedService}: InquirySectionProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedResult | null>(null);
+  const [activePlanBanner, setActivePlanBanner] = useState<SelectedPlanPrefill | null>(null);
 
   useEffect(() => {
     if (selectedService && SERVICE_OPTIONS.includes(selectedService)) {
@@ -59,6 +73,27 @@ export function InquirySection({selectedService}: InquirySectionProps) {
       setSubmitted(null);
     }
   }, [selectedService]);
+
+  useEffect(() => {
+    if (!selectedPlan) return;
+    const prefilledDescription = `Selected Plan: ${selectedPlan.packageName} Package (${selectedPlan.pricePkr} · Delivery: ${selectedPlan.delivery} · Maintenance: ${selectedPlan.maintenance}).\nI would like to proceed with this package for my business website.`;
+
+    setValues((prev) => ({
+      ...prev,
+      service: SERVICE_OPTIONS.includes(selectedPlan.serviceLabel)
+        ? selectedPlan.serviceLabel
+        : prev.service,
+      description: prefilledDescription,
+    }));
+    setActivePlanBanner(selectedPlan);
+    setSubmitted(null);
+    setFieldErrors((prev) => {
+      const next = {...prev};
+      delete next.service;
+      delete next.description;
+      return next;
+    });
+  }, [selectedPlan]);
 
   const validateClient = (data: FormValues): Partial<Record<keyof FormValues, string>> => {
     const errors: Partial<Record<keyof FormValues, string>> = {};
@@ -147,6 +182,7 @@ export function InquirySection({selectedService}: InquirySectionProps) {
         service: selectedService || SERVICE_OPTIONS[0],
         description: '',
       });
+      setActivePlanBanner(null);
       setFieldErrors({});
     } catch {
       setSubmitError(
@@ -264,6 +300,24 @@ export function InquirySection({selectedService}: InquirySectionProps) {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    {activePlanBanner && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#008B7B]/25 bg-[#008B7B]/10 px-4 py-3 text-xs sm:text-sm text-[#101B2D]">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#008B7B]" aria-hidden="true" />
+                          <span>
+                            Selected Plan:{' '}
+                            <strong className="font-semibold">{activePlanBanner.packageName}</strong>{' '}
+                            <span className="text-slate-600 tabular-nums">
+                              ({activePlanBanner.pricePkr})
+                            </span>
+                          </span>
+                        </div>
+                        <span className="text-xs text-[#008B7B] font-medium">
+                          Fill your details below to submit
+                        </span>
+                      </div>
+                    )}
+
                     {submitError && (
                       <div
                         role="alert"

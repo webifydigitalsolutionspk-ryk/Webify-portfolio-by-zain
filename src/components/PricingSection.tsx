@@ -10,6 +10,10 @@ import {
 import {PRICING_PACKAGES, TARGET_INDUSTRIES, type PricingPackage} from '../data/portfolioData';
 import {buildWhatsAppUrl} from '../config/siteConfig';
 
+interface PricingSectionProps {
+  onSelectPackage: (pkg: PricingPackage) => void;
+}
+
 function getHeaderStyle(id: PricingPackage['id']) {
   switch (id) {
     case 'standard':
@@ -22,7 +26,7 @@ function getHeaderStyle(id: PricingPackage['id']) {
   }
 }
 
-export function PricingSection() {
+export function PricingSection({onSelectPackage}: PricingSectionProps) {
   return (
     <section id="packages" className="overflow-x-hidden bg-[#EFF2F6] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -152,7 +156,7 @@ export function PricingSection() {
                     ))}
                   </ul>
 
-                  {/* Maintenance & Delivery Specs + WhatsApp CTA */}
+                  {/* Maintenance & Delivery Specs + Inquiry & WhatsApp Actions */}
                   <div className="mt-7 pt-5 border-t border-slate-300/60">
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div className="rounded-xl bg-white/70 px-3 py-2.5 border border-white">
@@ -176,13 +180,12 @@ export function PricingSection() {
                       </div>
                     </div>
 
-                    <motion.a
+                    <motion.button
+                      type="button"
                       whileHover={{y: -1}}
                       whileTap={{scale: 0.98}}
-                      href={buildWhatsAppUrl(pkg.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008B7B] focus-visible:ring-offset-2 ${
+                      onClick={() => onSelectPackage(pkg)}
+                      className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008B7B] focus-visible:ring-offset-2 cursor-pointer ${
                         isHighlighted
                           ? 'bg-[#008B7B] text-white shadow-[0_10px_24px_rgba(0,139,123,0.28)] hover:bg-[#007466]'
                           : pkg.id === 'premium'
@@ -190,10 +193,21 @@ export function PricingSection() {
                             : 'neu-btn text-[#008B7B] hover:text-[#007466]'
                       }`}
                     >
-                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{pkg.ctaLabel}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </motion.a>
+                    </motion.button>
+
+                    <div className="mt-3 text-center">
+                      <a
+                        href={buildWhatsAppUrl(pkg.whatsappMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-[#008B7B]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Or chat directly on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </motion.article>

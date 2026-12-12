@@ -21,6 +21,9 @@ interface StoredInquiry extends InquiryPayload {
 }
 
 const ALLOWED_SERVICES = new Set<string>([
+  'Basic Package (Rs. 12,000)',
+  'Standard Package (Rs. 30,000)',
+  'Premium Package (Rs. 55,000)',
   'Business Website Development',
   'Restaurant & Cafe Websites',
   'E-commerce Website Development',
