@@ -222,3 +222,113 @@ export const WHY_CHOOSE_ITEMS: PillarItem[] = [
       'Accessible controls, fast page rendering, and predictable navigation that keep visitors engaged and ready to connect.',
   },
 ];
+
+export interface PricingFeature {
+  label: string;
+  included: boolean;
+}
+
+export interface PricingPackage {
+  id: 'basic' | 'standard' | 'premium';
+  name: string;
+  subtitle: string;
+  pricePkr: string;
+  badge?: string;
+  highlighted?: boolean;
+  maintenance: string;
+  delivery: string;
+  features: PricingFeature[];
+  whatsappMessage: string;
+  ctaLabel: string;
+}
+
+export const TARGET_INDUSTRIES: string[] = [
+  'Restaurants & Cafes',
+  'Clothing & Fashion Brands',
+  'Online Stores & E-commerce',
+  'Real Estate Agencies',
+  'Car Dealerships',
+  'Furniture Stores',
+  'Salons & Beauty',
+  'Hotels & Travel',
+  'Educational Institutes',
+  'Corporate Businesses',
+];
+
+export const PRICING_PACKAGES: PricingPackage[] = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    subtitle: 'Essential online presence for emerging small businesses',
+    pricePkr: 'Rs. 12,000',
+    maintenance: 'Rs. 1,500 / Month',
+    delivery: '3–5 Days',
+    ctaLabel: 'Choose Basic Plan',
+    whatsappMessage:
+      'Hello Zain! I am interested in the Basic Website Development Package (Rs. 12,000) from WEBIFY Digital Solutions. Please share how we can get started.',
+    features: [
+      {label: '1-Page Business Website', included: true},
+      {label: 'WhatsApp Integration (1 Number)', included: true},
+      {label: 'No Admin Panel', included: false},
+      {label: 'Website Content Updates via Google Sheets', included: true},
+      {label: 'Basic SEO', included: true},
+      {label: 'Google Maps Integration', included: true},
+      {label: '1 Free Revision', included: true},
+      {label: '1 Month Support', included: true},
+    ],
+  },
+  {
+    id: 'standard',
+    name: 'Standard',
+    subtitle: 'Complete self-managed business website built to convert',
+    pricePkr: 'Rs. 30,000',
+    badge: 'MOST POPULAR',
+    highlighted: true,
+    maintenance: 'Rs. 3,000 / Month',
+    delivery: '10–12 Days',
+    ctaLabel: 'Choose Standard Plan',
+    whatsappMessage:
+      'Hello Zain! I am interested in the Standard Website Development Package (Rs. 30,000) from WEBIFY Digital Solutions. Please share how we can get started.',
+    features: [
+      {label: '4–5 Page Business Website', included: true},
+      {label: 'WhatsApp Integration (1 Number)', included: true},
+      {label: 'Admin Panel', included: true},
+      {label: 'Self-Manage Website Content', included: true},
+      {label: 'Image Gallery', included: true},
+      {label: 'Social Media Integration', included: true},
+      {label: 'Customer Reviews Integration', included: true},
+      {label: 'Basic SEO', included: true},
+      {label: 'Google Maps Integration', included: true},
+      {label: '2 Free Revisions', included: true},
+      {label: '3 Months Support', included: true},
+    ],
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    subtitle: 'Multi-branch solution with advanced booking & reporting',
+    pricePkr: 'Rs. 55,000',
+    maintenance: 'Rs. 5,000 / Month',
+    delivery: '15–20 Days',
+    ctaLabel: 'Choose Premium Plan',
+    whatsappMessage:
+      'Hello Zain! I am interested in the Premium Website Development Package (Rs. 55,000) from WEBIFY Digital Solutions. Please share how we can get started.',
+    features: [
+      {label: '4–5 Page Premium Business Website', included: true},
+      {label: 'Multi-Branch Website Support', included: true},
+      {label: 'WhatsApp Integration (Per Branch)', included: true},
+      {label: 'Admin Panel', included: true},
+      {label: 'Complete Website Content Management', included: true},
+      {label: 'Image Gallery', included: true},
+      {label: 'Social Media Integration', included: true},
+      {label: 'Customer Reviews Integration', included: true},
+      {label: 'Advanced Business Features', included: true},
+      {label: 'Online Reservations / Booking Functionality', included: true},
+      {label: 'Multi-Branch Management', included: true},
+      {label: 'Monthly Reports', included: true},
+      {label: '3 Free Revisions', included: true},
+      {label: '6 Months Support', included: true},
+    ],
+  },
+];
+

@@ -7,6 +7,7 @@ import {ServicesSection} from './components/ServicesSection';
 import {SkillsSection} from './components/SkillsSection';
 import {ProcessSection} from './components/ProcessSection';
 import {WhyChooseSection} from './components/WhyChooseSection';
+import {PricingSection} from './components/PricingSection';
 import {InquirySection} from './components/InquirySection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
@@ -36,6 +37,7 @@ export default function App() {
             onDiscussProject={() => scrollToSection('inquiry')}
             onExploreServices={() => scrollToSection('services')}
           />
+          <PricingSection />
           <ServicesSection
             onRequestService={handleSelectServiceAndInquire}
             onDiscussProject={() => scrollToSection('inquiry')}
